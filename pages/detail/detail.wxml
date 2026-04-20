@@ -1,0 +1,36 @@
+<view class="detail-container">
+  <view wx:if="{{!detail && !isLoading}}" class="empty-tip">暂无详情数据</view>
+
+  <view wx:if="{{detail}}" class="card">
+    <view class="header">
+      <view class="avatar {{type === 'brand' ? 'brand' : 'tenant'}}">
+        <text>{{detail.name ? detail.name[0] : '-'}}</text>
+      </view>
+      <view class="header-info">
+        <text class="name">{{detail.name || '未命名'}}</text>
+        <text class="sub">{{type === 'brand' ? (detail.industry || '未分类') : (detail.businessType || '未分类')}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">详细信息</view>
+      <view class="row"><text class="label">描述</text><text class="value">{{detail.description || detail.requirements || '暂无'}}</text></view>
+      <view class="row"><text class="label">规模/公司</text><text class="value">{{detail.scale || detail.company || '暂无'}}</text></view>
+      <view class="row"><text class="label">邮箱</text><text class="value">{{detail.email || '暂无'}}</text></view>
+      <view class="row"><text class="label">网站</text><text class="value">{{detail.website || '暂无'}}</text></view>
+      <view class="row"><text class="label">状态</text><text class="value">{{detail.status}}</text></view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">联系方式</view>
+      <view class="row"><text class="label">联系人</text><text class="value">{{detail.contactPerson || '暂无'}}</text></view>
+      <view class="row"><text class="label">联系电话</text><text class="value">{{detail.contactPhone || '暂无'}}</text></view>
+      <view class="row"><text class="label">联系邮箱</text><text class="value">{{detail.email || '暂无'}}</text></view>
+    </view>
+
+    <view class="actions">
+      <view class="btn secondary" bindtap="onChatTap">发消息</view>
+      <view class="btn primary" bindtap="onCallTap">电话联系</view>
+    </view>
+  </view>
+</view>

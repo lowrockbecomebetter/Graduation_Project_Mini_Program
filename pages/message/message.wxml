@@ -1,0 +1,92 @@
+<view class="message-container">
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === 'chat' ? 'active' : ''}}"
+      data-id="chat"
+      bindtap="onTabChange"
+    >
+      <text class="tab-icon">💬</text>
+      <text class="tab-name">对话</text>
+      <view class="tab-badge" wx:if="{{chatList.length > 0}}"></view>
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'notice' ? 'active' : ''}}"
+      data-id="notice"
+      bindtap="onTabChange"
+    >
+      <text class="tab-icon">🔔</text>
+      <text class="tab-name">通知</text>
+    </view>
+  </view>
+
+  <scroll-view class="content" scroll-y>
+    <block wx:if="{{currentTab === 'chat'}}">
+      <view wx:if="{{chatList.length === 0}}" class="empty-state">
+        <text class="empty-icon">💬</text>
+        <text class="empty-text">暂无对话消息</text>
+      </view>
+
+      <view 
+        class="chat-item"
+        wx:for="{{chatList}}"
+        wx:key="id"
+        data-peer-id="{{item.peerId}}"
+        data-name="{{item.name}}"
+        bindtap="onChatTap"
+      >
+        <view class="chat-avatar {{item.type === 'brand' ? 'brand-avatar' : 'tenant-avatar'}}">
+          <text>{{item.name[0]}}</text>
+          <view class="online-dot" wx:if="{{item.online}}"></view>
+        </view>
+        <view class="chat-content">
+          <view class="chat-header">
+            <text class="chat-name">{{item.name}}</text>
+            <text class="chat-time">{{item.time}}</text>
+          </view>
+          <view class="chat-row">
+            <text class="chat-last-msg">{{item.lastMsg}}</text>
+            <view class="unread-badge" wx:if="{{item.unread > 0}}">
+              <text>{{item.unread}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:if="{{currentTab === 'notice'}}">
+      <view wx:if="{{noticeList.length === 0}}" class="empty-state">
+        <text class="empty-icon">🔔</text>
+        <text class="empty-text">暂无通知消息</text>
+      </view>
+
+      <view 
+        class="notice-item"
+        wx:for="{{noticeList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onNoticeTap"
+      >
+        <view class="notice-icon {{item.type}}">
+          <text wx:if="{{item.type === 'appointment'}}">📅</text>
+          <text wx:elif="{{item.type === 'audit'}}">✅</text>
+          <text wx:else>📢</text>
+        </view>
+        <view class="notice-content">
+          <view class="notice-header">
+            <text class="notice-title">{{item.title}}</text>
+            <view class="notice-dot" wx:if="{{!item.read}}"></view>
+          </view>
+          <text class="notice-text">{{item.content}}</text>
+          <text class="notice-time">{{item.time}}</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="service-bar">
+    <view class="service-item" bindtap="onCallTap">
+      <text class="service-icon">📞</text>
+      <text class="service-text">客服</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+<view class="chat-container">
+  <view class="chat-header">
+    <view class="back-btn" bindtap="onBack">
+      <text class="arrow-icon">‹</text>
+    </view>
+    <text class="chat-title">{{peerName}}</text>
+    <view class="header-right"></view>
+  </view>
+
+  <scroll-view class="chat-content" scroll-y scroll-into-view="{{scrollIntoView}}">
+    <view 
+      class="message-item {{item.type}}"
+      wx:for="{{chatList}}"
+      wx:key="id"
+      id="msg-{{item.id}}"
+    >
+      <view class="message-avatar" wx:if="{{item.type === 'other'}}">
+        <text>瑞</text>
+      </view>
+      <view class="message-body">
+        <view class="message-bubble">
+          <text>{{item.content}}</text>
+        </view>
+        <text class="message-time">{{item.time}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="chat-footer">
+    <input 
+      class="chat-input" 
+      placeholder="请输入消息..." 
+      value="{{inputValue}}"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="sendMessage"
+    />
+    <view class="send-btn" bindtap="sendMessage">
+      <text>发送</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,411 @@
+.brand-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.search-bar {
+  padding: 20rpx 30rpx;
+  background-color: #fff;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 16rpx 30rpx;
+}
+
+.search-icon {
+  margin-right: 16rpx;
+  font-size: 28rpx;
+}
+
+.search-input .input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.type-tabs {
+  display: flex;
+  padding: 20rpx 30rpx;
+  background-color: #fff;
+  gap: 20rpx;
+}
+
+.type-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #f5f5f5;
+  border-radius: 16rpx;
+  border: 2rpx solid transparent;
+}
+
+.type-tab.active {
+  background-color: #e6f7ff;
+  border-color: #1890ff;
+}
+
+.tab-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.tab-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.tab-desc {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.type-tab.active .tab-name {
+  color: #1890ff;
+}
+
+.type-tab.active .tab-desc {
+  color: #1890ff;
+}
+
+.category-scroll {
+  white-space: nowrap;
+  background-color: #fff;
+  padding: 0 20rpx 30rpx;
+}
+
+.category-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 28rpx;
+  margin-right: 16rpx;
+  background-color: #f5f5f5;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.category-item.active {
+  background-color: #1890ff;
+  color: #fff;
+}
+
+.category-icon {
+  margin-right: 8rpx;
+  font-size: 28rpx;
+}
+
+/* 地理位置筛选栏 */
+.location-filter-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #fff;
+  gap: 20rpx;
+}
+
+.location-filter-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #f5f5f5;
+  border-radius: 40rpx;
+  border: 2rpx solid transparent;
+}
+
+.location-filter-btn.active {
+  background-color: #f6ffed;
+  border-color: #52c41a;
+}
+
+.location-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.location-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.location-arrow {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 12rpx;
+}
+
+.clear-filter {
+  padding: 16rpx 24rpx;
+  background-color: #ff4d4f;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #fff;
+}
+
+/* 地理位置筛选弹窗 */
+.location-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  padding: 10rpx;
+}
+
+.modal-body {
+  flex: 1;
+  display: flex;
+  padding: 20rpx 0;
+  overflow: hidden;
+}
+
+.province-section,
+.city-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1rpx solid #f5f5f5;
+}
+
+.city-section {
+  border-right: none;
+}
+
+.section-title {
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+  color: #999;
+  font-weight: 500;
+}
+
+.province-list,
+.city-list {
+  flex: 1;
+  height: 500rpx;
+}
+
+.province-item,
+.city-item {
+  padding: 24rpx 30rpx;
+  font-size: 28rpx;
+  color: #333;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.province-item.active {
+  background-color: #e6f7ff;
+  color: #1890ff;
+  font-weight: 500;
+}
+
+.city-item.active {
+  background-color: #f6ffed;
+  color: #52c41a;
+  font-weight: 500;
+}
+
+.content-list {
+  padding: 20rpx 30rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.info-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.card-avatar {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-avatar {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+}
+
+.tenant-avatar {
+  background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+}
+
+.avatar-text {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.card-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.card-status {
+  margin-left: 16rpx;
+  padding: 4rpx 12rpx;
+  background-color: #f5f5f5;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.card-status.active {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.card-subtitle {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.card-desc {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+}
+
+.tag {
+  padding: 8rpx 16rpx;
+  background-color: #e6f7ff;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  color: #1890ff;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.card-details {
+  display: flex;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #f5f5f5;
+  border-bottom: 1rpx solid #f5f5f5;
+  margin-bottom: 20rpx;
+}
+
+.detail-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-item:nth-child(2) {
+  border-left: 1rpx solid #f5f5f5;
+  border-right: 1rpx solid #f5f5f5;
+}
+
+.detail-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.detail-value.highlight {
+  color: #ff4d4f;
+}
+
+.card-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  background-color: #1890ff;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  color: #fff;
+}

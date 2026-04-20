@@ -1,0 +1,116 @@
+<view class="index-container">
+  <view class="header">
+    <view class="logo">商业直租</view>
+    <view class="search-box" bindtap="onSearchTap">
+      <text class="search-icon">🔍</text>
+      <text class="search-text">搜索品牌/商铺</text>
+    </view>
+  </view>
+
+  <scroll-view class="content" scroll-y>
+    <view class="banner-section">
+      <swiper class="banner-swiper" autoplay circular>
+        <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-id="{{item.id}}">
+          <view class="banner-item">
+            <view class="banner-placeholder">
+              <text class="banner-title">{{item.title}}</text>
+              <text class="banner-desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <view class="category-section">
+      <view class="section-header">
+        <text class="section-title">业态分类</text>
+      </view>
+      <view class="category-grid">
+        <view 
+          class="category-item"
+          wx:for="{{categories}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onCategoryTap"
+        >
+          <view class="category-icon">{{item.icon}}</view>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="hot-section">
+      <view class="section-header">
+        <text class="section-title">热门品牌</text>
+        <text class="section-more" bindtap="onSearchTap">更多 ></text>
+      </view>
+      <scroll-view class="hot-scroll" scroll-x>
+        <view 
+          class="brand-card"
+          wx:for="{{hotBrands}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onBrandTap"
+        >
+          <view class="card-header brand-header">
+            <view class="card-avatar brand-avatar">
+              <text>{{item.name[0]}}</text>
+            </view>
+            <view class="card-info">
+              <text class="card-name">{{item.name}}</text>
+              <text class="card-category">{{item.category}}</text>
+            </view>
+          </view>
+          <view class="card-tags">
+            <text class="tag">面积 {{item.area}}</text>
+            <text class="tag">预算 {{item.budget}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="hot-section">
+      <view class="section-header">
+        <text class="section-title">热门商铺</text>
+        <text class="section-more" bindtap="onSearchTap">更多 ></text>
+      </view>
+      <scroll-view class="hot-scroll" scroll-x>
+        <view 
+          class="shop-card"
+          wx:for="{{hotShops}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onShopTap"
+        >
+          <view class="shop-placeholder">
+            <text>📷</text>
+          </view>
+          <view class="shop-info">
+            <text class="shop-name">{{item.name}}</text>
+            <text class="shop-meta">{{item.category}} · {{item.area}}</text>
+            <text class="shop-price">{{item.price}}</text>
+            <text class="shop-location">{{item.location}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="news-section">
+      <view class="section-header">
+        <text class="section-title">行业动态</text>
+      </view>
+      <view class="news-list">
+        <view 
+          class="news-item"
+          wx:for="{{newsList}}"
+          wx:key="id"
+          bindtap="onNewsTap"
+        >
+          <view class="news-dot"></view>
+          <text class="news-title">{{item.title}}</text>
+          <text class="news-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

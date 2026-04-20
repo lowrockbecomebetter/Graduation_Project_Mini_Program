@@ -1,0 +1,167 @@
+<view class="brand-container">
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <input class="input" placeholder="搜索{{currentType === 'brand' ? '品牌' : '商铺'}}" />
+    </view>
+  </view>
+
+  <view class="type-tabs">
+    <view 
+      class="type-tab {{currentType === 'brand' ? 'active' : ''}}"
+      data-type="brand"
+      bindtap="onTypeChange"
+    >
+      <text class="tab-icon">🏪</text>
+      <view class="tab-content">
+        <text class="tab-name">品牌方</text>
+        <text class="tab-desc">我在找商铺</text>
+      </view>
+    </view>
+    <view 
+      class="type-tab {{currentType === 'tenant' ? 'active' : ''}}"
+      data-type="tenant"
+      bindtap="onTypeChange"
+    >
+      <text class="tab-icon">🔑</text>
+      <view class="tab-content">
+        <text class="tab-name">租户</text>
+        <text class="tab-desc">我有商铺出租</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 品牌业态分类筛选 -->
+  <view wx:if="{{currentType === 'brand'}}">
+    <scroll-view class="category-scroll" scroll-x>
+      <view 
+        class="category-item {{currentCategory === 0 ? 'active' : ''}}"
+        data-id="0"
+        bindtap="onCategoryTap"
+      >
+        全部
+      </view>
+      <view 
+        class="category-item {{currentCategory === item.id ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onCategoryTap"
+      >
+        <text class="category-icon">{{item.icon}}</text>
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 租户地理位置筛选按钮 -->
+  <view wx:if="{{currentType === 'tenant'}}" class="location-filter-bar">
+    <view class="location-filter-btn {{selectedCity ? 'active' : ''}}" bindtap="showLocationFilter">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{selectedCity ? selectedProvince.name + ' · ' + selectedCity : '选择地理位置'}}</text>
+      <text class="location-arrow">▼</text>
+    </view>
+    <view wx:if="{{selectedCity}}" class="clear-filter" bindtap="clearLocationFilter">清除</view>
+  </view>
+
+  <view class="content-list">
+    <view wx:if="{{filteredList.length === 0}}" class="empty-tip">
+      <text>暂无{{currentType === 'brand' ? '品牌' : '商铺'}}信息</text>
+    </view>
+
+    <block wx:for="{{filteredList}}" wx:key="id">
+      <view 
+        class="info-card"
+        data-id="{{item.id}}"
+        data-type="{{currentType}}"
+        bindtap="onItemTap"
+      >
+        <view class="card-header">
+          <view class="card-avatar {{currentType === 'brand' ? 'brand-avatar' : 'tenant-avatar'}}">
+            <text class="avatar-text">{{item.name[0]}}</text>
+          </view>
+          <view class="card-info">
+            <view class="card-title-row">
+              <text class="card-title">{{item.name}}</text>
+              <text class="card-status {{item.status === '热招中' || item.status === '出租中' ? 'active' : ''}}">{{item.status}}</text>
+            </view>
+            <text class="card-subtitle">{{item.industry || item.businessType}} · {{item.location || '位置待定'}}</text>
+          </view>
+        </view>
+
+        <view class="card-desc">{{item.description || item.requirements}}</view>
+
+        <view class="card-details">
+          <view class="detail-item">
+            <text class="detail-label">{{currentType === 'brand' ? '面积需求' : '面积'}}</text>
+            <text class="detail-value">{{item.area || '面议'}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">{{currentType === 'brand' ? '预算范围' : '租金'}}</text>
+            <text class="detail-value highlight">{{currentType === 'brand' ? (item.budget || '面议') : (item.price || '面议')}}</text>
+          </view>
+          <view class="detail-item" wx:if="{{currentType === 'tenant' && item.floor}}">
+            <text class="detail-label">楼层</text>
+            <text class="detail-value">{{item.floor}}</text>
+          </view>
+        </view>
+
+        <view
+          class="card-action"
+          data-id="{{item.id}}"
+          data-type="{{currentType}}"
+          data-phone="{{item.contactPhone}}"
+          data-name="{{item.name}}"
+          data-receiver-id="{{item.userId || item.ownerUserId || item.id}}"
+          catchtap="onContactTap"
+        >
+          <text>联系{{currentType === 'brand' ? '品牌方' : '租户'}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 地理位置筛选弹窗 -->
+  <view wx:if="{{showLocationFilter}}" class="location-modal">
+    <view class="modal-mask" bindtap="closeLocationFilter"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">选择地理位置</text>
+        <text class="modal-close" bindtap="closeLocationFilter">✕</text>
+      </view>
+      <view class="modal-body">
+        <!-- 省份列表 -->
+        <view class="province-section">
+          <view class="section-title">选择省份/直辖市</view>
+          <scroll-view class="province-list" scroll-y>
+            <view 
+              wx:for="{{provinces}}"
+              wx:key="id"
+              class="province-item {{selectedProvince && selectedProvince.id === item.id ? 'active' : ''}}"
+              data-id="{{item.id}}"
+              bindtap="onProvinceSelect"
+            >
+              {{item.name}}
+            </view>
+          </scroll-view>
+        </view>
+        
+        <!-- 城市列表 -->
+        <view class="city-section" wx:if="{{cities.length > 0}}">
+          <view class="section-title">选择城市/区县</view>
+          <scroll-view class="city-list" scroll-y>
+            <view 
+              wx:for="{{cities}}"
+              wx:key="*this"
+              class="city-item {{selectedCity === item ? 'active' : ''}}"
+              data-city="{{item}}"
+              bindtap="onCitySelect"
+            >
+              {{item}}
+            </view>
+          </scroll-view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
